@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import AppContext from '../context/AppContext';
 import { Eye, EyeOff, LogIn, Shield, GraduationCap } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
+  const { setUser } = AppContext.useAppContext();
   const [hallTicket, setHallTicket] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -26,6 +28,9 @@ export default function LoginPage() {
     setTimeout(() => {
       const result = login(hallTicket.trim(), password.trim());
       if (result.success) {
+        if (result.userData) {
+          setUser(result.userData);
+        }
         setSuccess(result.message);
       } else {
         setError(result.message);

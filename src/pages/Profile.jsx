@@ -35,12 +35,37 @@ export default function Profile() {
         <div style={{ flex: 1 }}>
           <h2>{user.name}</h2>
           <p style={{ margin: '4px 0', fontWeight: '500' }}>{user.course}</p>
-          <p style={{ margin: '4px 0', color: 'var(--text-secondary)' }}>Branch: {user.branch}</p>
-          <p style={{ margin: '4px 0', color: 'var(--text-secondary)' }}>Batch: {user.batch}</p>
+          
+          <div style={{ marginTop: '16px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Branch</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.branch}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Gender</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.gender === 'M' ? 'Male' : user.gender === 'F' ? 'Female' : user.gender}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Father's Name</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.fatherName}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>DOA / DOB</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.doa}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Quota / Caste</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.quota} / {user.caste}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Mobile Number</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.mobile}</p>
+            </div>
+          </div>
           
           <div style={{ marginTop: '16px', padding: '16px', background: 'var(--bg-color)', borderRadius: '12px' }}>
             <h3 style={{ fontSize: '1rem', marginBottom: '8px' }}>Bio</h3>
-            <p style={{ margin: 0 }}>{user.bio}</p>
+            <p style={{ margin: 0 }}>{user.bio || 'Student at Swarna Bharathi Institute of Science & Technology.'}</p>
           </div>
         </div>
       </div>

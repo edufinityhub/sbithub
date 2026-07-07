@@ -4,17 +4,29 @@ import { AppContext } from './AppContext.jsx';
 export const AppProvider = ({ children }) => {
   const [theme, setTheme] = useState('system'); // 'light', 'dark', 'system'
   
-  const [user, setUser] = useState({
-    name: 'Chethan Harsha',
-    studentId: '24M61A6717',
-    course: 'B.Tech Computer Science',
-    branch: 'CSE',
-    batch: '2024-2028',
-    bio: 'Passionate computer science student.',
-    language: 'English',
-    location: 'Khammam, India',
-    photo: '/profile.jpg'
-  });
+  const getInitialUser = () => {
+    const storedUser = localStorage.getItem('sbit_auth_user');
+    if (storedUser) {
+      try {
+        return JSON.parse(storedUser);
+      } catch (e) {
+        console.error("Failed to parse stored user", e);
+      }
+    }
+    return {
+      name: 'Chethan Harsha',
+      studentId: '24M61A6717',
+      course: 'B.Tech Computer Science',
+      branch: 'CSE',
+      batch: '2024-2028',
+      bio: 'Passionate computer science student.',
+      language: 'English',
+      location: 'Khammam, India',
+      photo: '/profile.jpg'
+    };
+  };
+
+  const [user, setUser] = useState(getInitialUser());
 
   const [fees, setFees] = useState({
     tuition: { total: 85000, paid: 85000, due: 0 },

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import studentsData from '../data/students.json';
 
 const AuthContext = createContext();
 
@@ -29,19 +30,29 @@ export const AuthProvider = ({ children }) => {
     if (!hallTicketNumber || !password) {
       return { success: false, message: 'Please fill in all fields.' };
     }
+    const student = studentsData.find(s => s.hallTicket === hallTicketNumber);
+    if (!student) {
+      return { success: false, message: 'Hall Ticket Number not found in our records.' };
+    }
     if (hallTicketNumber !== password) {
       return { success: false, message: 'Invalid credentials. Password must match your Hall Ticket Number.' };
     }
 
     const userData = {
-      hallTicketNumber,
+      ...student,
+      studentId: student.hallTicket,
+      course: student.branch,
+      batch: '2024-2028',
+      bio: 'SBIT Student',
+      language: 'English',
+      location: 'Khammam, India',
       loginTime: new Date().toISOString(),
     };
 
     localStorage.setItem('sbit_auth_user', JSON.stringify(userData));
     setCurrentUser(userData);
     setIsAuthenticated(true);
-    return { success: true, message: 'Login successful!' };
+    return { success: true, message: 'Login successful!', userData };
   };
 
   const logout = () => {
