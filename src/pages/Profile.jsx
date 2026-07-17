@@ -51,7 +51,7 @@ export default function Profile() {
             </div>
             <div>
               <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>DOA / DOB</p>
-              <p style={{ margin: '0', fontWeight: '500' }}>{user.doa}</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.dob || user.doa}</p>
             </div>
             <div>
               <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Quota / Caste</p>
@@ -60,6 +60,10 @@ export default function Profile() {
             <div>
               <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Mobile Number</p>
               <p style={{ margin: '0', fontWeight: '500' }}>{user.mobile}</p>
+            </div>
+            <div>
+              <p style={{ margin: '0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Email ID</p>
+              <p style={{ margin: '0', fontWeight: '500' }}>{user.email || 'N/A'}</p>
             </div>
           </div>
           

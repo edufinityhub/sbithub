@@ -35,6 +35,45 @@ const SYLLABUS_DATA = {
           { id: "ds-ws1", name: "Worksheet 1: Linked List Implementations", status: "Submitted" },
           { id: "ds-ws2", name: "Worksheet 2: BST and AVL Tree Rotations", status: "In Progress" }
         ]
+      },
+      {
+        code: "CS303PC",
+        name: "Computer Organization and Architecture",
+        credits: 3,
+        units: [
+          { title: "Unit I: Digital Logic", topics: "Boolean Algebra, Logic Gates, Combinational Circuits." },
+          { title: "Unit II: Basic Computer Organization", topics: "Instruction Codes, Computer Registers, Timing and Control." }
+        ],
+        worksheets: [
+          { id: "coa-ws1", name: "Worksheet 1: Logic Gates", status: "Completed" },
+          { id: "coa-ws2", name: "Worksheet 2: ALU Design", status: "Pending" }
+        ]
+      },
+      {
+        code: "CS304PC",
+        name: "Object Oriented Programming through Java",
+        credits: 3,
+        units: [
+          { title: "Unit I: OOP Concepts", topics: "Classes, Objects, Inheritance, Polymorphism." },
+          { title: "Unit II: Java Basics", topics: "Data Types, Operators, Control Statements, Arrays." }
+        ],
+        worksheets: [
+          { id: "java-ws1", name: "Worksheet 1: Classes and Objects", status: "Completed" },
+          { id: "java-ws2", name: "Worksheet 2: Inheritance", status: "Pending" }
+        ]
+      },
+      {
+        code: "CS305PC",
+        name: "Software Engineering",
+        credits: 3,
+        units: [
+          { title: "Unit I: Introduction", topics: "Software Process Models, Agile Development." },
+          { title: "Unit II: Requirements Engineering", topics: "Functional and Non-Functional Requirements, SRS." }
+        ],
+        worksheets: [
+          { id: "se-ws1", name: "Worksheet 1: Process Models", status: "Submitted" },
+          { id: "se-ws2", name: "Worksheet 2: SRS Document", status: "Pending" }
+        ]
       }
     ]
   },

@@ -1,20 +1,41 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import AppContext from '../context/AppContext';
 import { Printer } from 'lucide-react';
 
-/* ── Exact subject data from the reference image ── */
-const RESULTS_DATA = [
-  { sno: 1,  code: "24CS401PC", name: "Discrete Mathematics",                          int: 28, ext: 34,    total: 62,  cr: 0, gr: "P",  gp: 0  },
-  { sno: 2,  code: "24CS403PC", name: "Operating Systems",                              int: 26, ext: 46,   total: 72,  cr: 0, gr: "P",  gp: 0  },
-  { sno: 3,  code: "24CS404PC", name: "Database Management Systems",                    int: 30, ext: 29,   total: 59,  cr: 0, gr: "P",  gp: 0  },
-  { sno: 4,  code: "24CS405PC", name: "Software Engineering",                            int: 39, ext: 27,    total: 66,  cr: 0, gr: "P",  gp: 0  },
-  { sno: 5,  code: "24CS406PC", name: "Operating Systems Lab",                           int: 38, ext: 58,   total: 96,  cr: 1, gr: "O",  gp: 10 },
-  { sno: 6,  code: "24CS407PC", name: "Database Management Systems Lab",                int: 34, ext: 48,   total: 82,  cr: 1, gr: "A+", gp: 9  },
-  { sno: 7,  code: "24CS408PC", name: "Node JS/ React JS/ Django",                      int: 38, ext: 58,   total: 96,  cr: 2, gr: "O",  gp: 10 },
-  { sno: 8,  code: "24CS409PC", name: "Real-time Research Project/ Societal Related Project", int: 49, ext: null, total: 49, cr: 1, gr: "O", gp: 10 },
-  { sno: 9,  code: "24MC410A",  name: "Constitution of India",                           int: 99, ext: null, total: 99,  cr: 0, gr: "O",  gp: 0  },
-  { sno: 10, code: "24SM402MS", name: "Business Economics & Financial Analysis",         int: 35, ext: 46,   total: 46,  cr: 0, gr: "P",  gp: 0  }
-];
+/* ── Mock Data Generator ── */
+const getResultsData = (semester, type) => {
+  const baseData = [
+    { sno: 1,  code: "24CS401PC", name: "Discrete Mathematics",                          int: 28, ext: 34,    total: 62,  cr: 0, gr: "P",  gp: 0  },
+    { sno: 2,  code: "24CS403PC", name: "Operating Systems",                              int: 26, ext: 46,   total: 72,  cr: 0, gr: "P",  gp: 0  },
+    { sno: 3,  code: "24CS404PC", name: "Database Management Systems",                    int: 30, ext: 29,   total: 59,  cr: 0, gr: "P",  gp: 0  },
+    { sno: 4,  code: "24CS405PC", name: "Software Engineering",                            int: 39, ext: 27,    total: 66,  cr: 0, gr: "P",  gp: 0  },
+    { sno: 5,  code: "24CS406PC", name: "Operating Systems Lab",                           int: 38, ext: 58,   total: 96,  cr: 1, gr: "O",  gp: 10 },
+    { sno: 6,  code: "24CS407PC", name: "Database Management Systems Lab",                int: 34, ext: 48,   total: 82,  cr: 1, gr: "A+", gp: 9  },
+    { sno: 7,  code: "24CS408PC", name: "Node JS/ React JS/ Django",                      int: 38, ext: 58,   total: 96,  cr: 2, gr: "O",  gp: 10 },
+    { sno: 8,  code: "24CS409PC", name: "Real-time Research Project", int: 49, ext: null, total: 49, cr: 1, gr: "O", gp: 10 },
+    { sno: 9,  code: "24MC410A",  name: "Constitution of India",                           int: 99, ext: null, total: 99,  cr: 0, gr: "O",  gp: 0  },
+    { sno: 10, code: "24SM402MS", name: "Business Economics & Financial Analysis",         int: 35, ext: 46,   total: 46,  cr: 0, gr: "P",  gp: 0  }
+  ];
+
+  // Modify slightly based on semester and type to show different data
+  let modifier = semester.length + (type === 'Supplementary' ? 5 : 0);
+  
+  return baseData.map((item, idx) => {
+    let int = Math.max(10, Math.min(40, item.int - 15 + modifier * 2 + idx));
+    let ext = item.ext !== null ? Math.max(10, Math.min(60, item.ext - 15 + modifier * 2 + idx)) : null;
+    let total = ext !== null ? int + ext : int;
+    let grade = total >= 90 ? 'O' : total >= 80 ? 'A+' : total >= 70 ? 'A' : total >= 60 ? 'B+' : total >= 50 ? 'B' : total >= 40 ? 'C' : 'F';
+    let points = grade === 'O' ? 10 : grade === 'A+' ? 9 : grade === 'A' ? 8 : grade === 'B+' ? 7 : grade === 'B' ? 6 : grade === 'C' ? 5 : 0;
+    
+    // Sometimes fail supplementary if it's too hard
+    if (type === 'Supplementary' && idx === 2) {
+      grade = 'F'; points = 0; total = 35;
+    }
+
+    return { ...item, int, ext, total, gr: grade, gp: points };
+  });
+};
+
 
 /* ── UGC Grading Scale ── */
 const GRADING_TABLE = [
@@ -27,12 +48,6 @@ const GRADING_TABLE = [
   { range: "Less than 40%",                 grade: "F",  points: 0  },
   { range: "Absent",                        grade: "AB", points: 0  }
 ];
-
-/* ── Determine overall result ── */
-const hasFail = RESULTS_DATA.some(r => r.gr === "F" || r.gr === "AB");
-const totalCredits = RESULTS_DATA.reduce((s, r) => s + r.cr, 0);
-const weightedPoints = RESULTS_DATA.reduce((s, r) => s + (r.cr * r.gp), 0);
-const sgpa = totalCredits > 0 ? (weightedPoints / totalCredits).toFixed(2) : "-";
 
 /* ── Shared cell style helper ── */
 const cellBorder = '1px solid #999';
@@ -54,6 +69,15 @@ const thStyle = {
 export default function Results() {
   const { user } = AppContext.useAppContext();
   const printRef = useRef(null);
+  
+  const [semester, setSemester] = useState('IV');
+  const [examType, setExamType] = useState('Regular');
+
+  const resultsData = getResultsData(semester, examType);
+  const hasFail = resultsData.some(r => r.gr === "F" || r.gr === "AB");
+  const totalCredits = resultsData.reduce((s, r) => s + r.cr, 0);
+  const weightedPoints = resultsData.reduce((s, r) => s + (r.cr * r.gp), 0);
+  const sgpa = totalCredits > 0 ? (weightedPoints / totalCredits).toFixed(2) : "-";
 
   const handlePrint = () => {
     window.print();
@@ -62,15 +86,36 @@ export default function Results() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
-      {/* ── Non-print header ── */}
-      <div className="glass-card no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="glass-card no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h1 style={{ marginBottom: '8px' }}>Academic Results</h1>
           <p style={{ margin: 0 }}>Provisional semester grade report in JNTUH format.</p>
         </div>
-        <button className="btn btn-primary" onClick={handlePrint} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Printer size={18} /> Print Result
-        </button>
+        
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <select 
+            className="form-input" 
+            value={semester} 
+            onChange={(e) => setSemester(e.target.value)}
+            style={{ minWidth: '120px', padding: '8px' }}
+          >
+            {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].map(s => <option key={s} value={s}>Semester {s}</option>)}
+          </select>
+
+          <select 
+            className="form-input" 
+            value={examType} 
+            onChange={(e) => setExamType(e.target.value)}
+            style={{ minWidth: '160px', padding: '8px' }}
+          >
+            <option value="Regular">Regular</option>
+            <option value="Supplementary">Supplementary</option>
+          </select>
+
+          <button className="btn btn-primary" onClick={handlePrint} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Printer size={18} /> Print Result
+          </button>
+        </div>
       </div>
 
       {/* ══════════════════════════════════════════════════
@@ -163,7 +208,7 @@ export default function Results() {
             textTransform: 'uppercase',
             lineHeight: 1.5
           }}>
-            PROVISIONAL RESULTS OF :- B.TECH II-YEAR II-SEMESTER (SB24 REGULATION) REGULAR<br />
+            PROVISIONAL RESULTS OF :- B.TECH SEMESTER {semester} (SB24 REGULATION) {examType.toUpperCase()}<br />
             EXAMINATIONS APRIL/MAY-2026
           </h3>
         </div>
@@ -183,7 +228,7 @@ export default function Results() {
             ["Degree", "B.TECH"],
             ["Batch", user.batch || "2024-2028"],
             ["Branch", "COMPUTER SCIENCE AND ENGINEERING (CSE-DS)"],
-            ["Exam", "B.TECH II-YEAR II-SEMESTER (SB24 REGULATION) REGULAR EXAMINATIONS APRIL/MAY-2026"],
+            ["Exam", `B.TECH SEMESTER ${semester} (SB24 REGULATION) ${examType.toUpperCase()} EXAMINATIONS APRIL/MAY-2026`],
             ["Result", hasFail ? "FAIL" : "PASS"],
             ["SGPA", hasFail ? "-" : sgpa]
           ].map(([label, value], idx) => (
@@ -213,7 +258,7 @@ export default function Results() {
               </tr>
             </thead>
             <tbody>
-              {RESULTS_DATA.map((row) => (
+              {resultsData.map((row) => (
                 <tr key={row.sno}>
                   <td style={cellCenter}>{row.sno}</td>
                   <td style={cellCenter}>{row.code}</td>

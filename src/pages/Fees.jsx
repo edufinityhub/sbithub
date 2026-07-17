@@ -161,7 +161,7 @@ export default function Fees() {
 
       setTransactions(prev => [newTxn, ...prev]);
       setLatestTxn(newTxn);
-      setStep('receipt');
+      setStep('status');
     }, 1500);
   };
 
@@ -345,67 +345,7 @@ export default function Fees() {
                 </select>
               </div>
 
-              {/* Validation Period */}
-              <div className="form-group" style={{ margin: 0 }}>
-                <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Validation Period Limit</span>
-                  <span style={{ fontWeight: 'bold', color: 'var(--accent-color)' }}>{tempBusConfig.durationMonths} Months</span>
-                </label>
-                <input
-                  type="range"
-                  min="1"
-                  max="7"
-                  value={tempBusConfig.durationMonths}
-                  onChange={(e) => setTempBusConfig(prev => ({ ...prev, durationMonths: parseInt(e.target.value) }))}
-                  style={{ width: '100%', height: '6px', background: 'var(--surface-border)', borderRadius: '3px', outline: 'none' }}
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-                  <span>1 Month</span>
-                  <span>7 Months (Max Limit)</span>
-                </div>
-              </div>
 
-              {/* Issue Date Simulator */}
-              <div className="form-group" style={{ margin: 0 }}>
-                <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span>Issue Date (Testing Simulator)</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Set past date to test validation expiration</span>
-                </label>
-                <input
-                  type="date"
-                  className="form-input"
-                  value={tempBusConfig.issueDate}
-                  onChange={(e) => setTempBusConfig(prev => ({ ...prev, issueDate: e.target.value }))}
-                />
-                <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                  <button
-                    type="button"
-                    className="btn"
-                    style={{ fontSize: '0.75rem', padding: '4px 8px', background: 'var(--bg-color)', border: '1px solid var(--surface-border)', color: 'var(--text-secondary)' }}
-                    onClick={() => setTempBusConfig(prev => ({
-                      ...prev,
-                      issueDate: new Date().toISOString().split('T')[0]
-                    }))}
-                  >
-                    Set to Today
-                  </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    style={{ fontSize: '0.75rem', padding: '4px 8px', background: 'var(--bg-color)', border: '1px solid var(--surface-border)', color: 'var(--text-secondary)' }}
-                    onClick={() => {
-                      const d = new Date();
-                      d.setMonth(d.getMonth() - 8);
-                      setTempBusConfig(prev => ({
-                        ...prev,
-                        issueDate: d.toISOString().split('T')[0]
-                      }));
-                    }}
-                  >
-                    Set to 8 Months Ago (Forces Expiry)
-                  </button>
-                </div>
-              </div>
             </div>
 
             {/* Right Column: Fee Formats Panel */}
@@ -424,39 +364,8 @@ export default function Fees() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     {/* Format 1: Selected Duration Cost */}
                     <div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Format A: Selected Duration Fee ({tempBusConfig.durationMonths} Months)</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Bus Pass Fee (7 Months)</div>
                       <div style={{ fontSize: '1.75rem', fontWeight: 'bold', color: 'var(--accent-color)' }}>₹{calcFee.toLocaleString()}</div>
-                    </div>
-
-                    {/* Format 2: USD Conversion */}
-                    <div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Format B: International USD Conversion</div>
-                      <div style={{ fontSize: '1.2rem', fontWeight: '600' }}>${usdRate} USD <span style={{ fontSize: '0.8rem', fontWeight: 'normal', color: 'var(--text-secondary)' }}>(@ ₹83.50/$1)</span></div>
-                    </div>
-
-                    {/* Format 3: Amount In Words */}
-                    <div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Format C: Amount in Words</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: '500', fontStyle: 'italic' }}>{getAmountInWords(calcFee)}</div>
-                    </div>
-
-                    {/* Format 4: Breakdowns Table */}
-                    <div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>Format D: Comparative Breakdowns</div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '0.85rem' }}>
-                        <div style={{ padding: '6px', background: 'var(--surface-color)', borderRadius: '6px' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>Monthly Rate:</span><br />
-                          <strong>₹{monthlyRate.toLocaleString()} / month</strong>
-                        </div>
-                        <div style={{ padding: '6px', background: 'var(--surface-color)', borderRadius: '6px' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>Semester Rate (6mo):</span><br />
-                          <strong>₹{(monthlyRate * 6).toLocaleString()}</strong>
-                        </div>
-                        <div style={{ padding: '6px', background: 'var(--surface-color)', borderRadius: '6px', gridColumn: 'span 2' }}>
-                          <span style={{ color: 'var(--text-secondary)' }}>Yearly Standard (12mo):</span><br />
-                          <strong>₹{(monthlyRate * 12).toLocaleString()} / year</strong>
-                        </div>
-                      </div>
                     </div>
 
                     {/* Payment Trigger */}
@@ -1083,7 +992,19 @@ export default function Fees() {
               </div>
             )}
 
-            {/* STEP 5: Digital Bill / Payment Receipt */}
+            {/* STEP 4: STATUS */}
+            {step === 'status' && latestTxn && (
+              <div style={{ textAlign: 'center', padding: '32px 16px' }}>
+                <CheckCircle size={64} color="var(--success-color)" style={{ margin: '0 auto 16px auto' }} />
+                <h2 style={{ color: 'var(--success-color)', margin: '0 0 8px 0' }}>Payment Successful!</h2>
+                <p style={{ margin: '0 0 24px 0' }}>Your transaction of ₹{latestTxn.amount.toLocaleString()} was successful.</p>
+                <button className="btn btn-primary" onClick={() => setStep('receipt')}>
+                  View Receipt
+                </button>
+              </div>
+            )}
+
+            {/* STEP 5: RECEIPT */}
             {step === 'receipt' && latestTxn && (
               <div style={{ padding: '4px' }}>
                 {/* Print Header Action */}
